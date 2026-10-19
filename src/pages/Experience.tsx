@@ -11,6 +11,7 @@ import {
   GraduationCap,
   CheckCircle2,
   ArrowRight,
+  type LucideIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
@@ -33,7 +34,7 @@ interface ExperienceData {
   location: string;
   period: string;
   type: string;
-  icon: any;
+  icon: LucideIcon;
   description: string;
   responsibilities: string[];
   achievements?: string[];

@@ -37,7 +37,7 @@ export function SkillsShowcase({ items = defaultLanguages }: { items?: LanguageI
             <div
               className={cn(
                 "relative flex items-center justify-between py-5 px-4 -mx-4 cursor-pointer",
-                "transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                "transition-all duration-500 ease-smooth-out",
                 "rounded-xl",
                 hoveredIndex === index ? "bg-primary/[0.05] dark:bg-primary/[0.08]" : "bg-transparent",
               )}
@@ -46,7 +46,7 @@ export function SkillsShowcase({ items = defaultLanguages }: { items?: LanguageI
               <div className="relative flex items-center gap-4">
                 <div
                   className={cn(
-                    "h-6 w-1 rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    "h-6 w-1 rounded-full transition-all duration-500 ease-smooth-out",
                     hoveredIndex === index ? "bg-primary scale-y-100" : "bg-primary/30 scale-y-100",
                   )}
                 />
@@ -56,7 +56,7 @@ export function SkillsShowcase({ items = defaultLanguages }: { items?: LanguageI
                 <div>
                   <span
                     className={cn(
-                      "block text-base font-bold tracking-tight transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                      "block text-base font-bold tracking-tight transition-all duration-500 ease-smooth-out",
                       hoveredIndex === index ? "text-primary translate-x-1" : "text-foreground",
                     )}
                   >
@@ -104,7 +104,7 @@ export function SkillsShowcase({ items = defaultLanguages }: { items?: LanguageI
                     transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
                     className={cn(
                       "block text-sm font-black font-mono tabular-nums text-right",
-                      "transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                      "transition-all duration-500 ease-smooth-out",
                       hoveredIndex === index ? "text-primary" : "text-foreground/80",
                     )}
                   >

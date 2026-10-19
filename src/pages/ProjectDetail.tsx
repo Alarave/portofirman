@@ -76,7 +76,7 @@ const ProjectDetail = () => {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [prevProject?.id, nextProject?.id, navigate]);
+  }, [prevProject, nextProject, navigate]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });

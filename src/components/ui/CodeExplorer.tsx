@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import {
   Folder,
   FileCode,
@@ -115,7 +115,7 @@ export function CodeExplorer({
   const effectiveRepoName = parsedRepo?.repo || repoName;
 
   // ── 1. Fetch Directory Contents ──
-  const fetchDirectory = async (path: string) => {
+  const fetchDirectory = useCallback(async (path: string) => {
     if (!parsedRepo) return;
 
     if (dirCache.current.has(path)) {
@@ -153,12 +153,13 @@ export function CodeExplorer({
       } else {
         setDirItems([]);
       }
-    } catch (err: any) {
-      setErrorMsg(err.message || "Gagal memuat struktur repositori dari GitHub");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Gagal memuat struktur repositori dari GitHub";
+      setErrorMsg(msg);
     } finally {
       setLoadingDir(false);
     }
-  };
+  }, [parsedRepo]);
 
   // ── 2. Fetch File Raw Content ──
   const fetchFileContent = async (item: GithubItem) => {
@@ -204,7 +205,7 @@ export function CodeExplorer({
     if (!activeFile && parsedRepo) {
       fetchDirectory(currentPath);
     }
-  }, [currentPath, activeFile, parsedRepo]);
+  }, [currentPath, activeFile, parsedRepo, fetchDirectory]);
 
   const handleOpenFolder = (folderPath: string) => {
     setActiveFile(null);

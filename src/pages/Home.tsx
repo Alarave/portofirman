@@ -107,9 +107,9 @@ const Home = () => {
             <p className="text-lg sm:text-2xl md:text-[1.8em] font-bold text-primary text-left pt-2 md:pt-1 min-h-[1.5em] flex items-center">
               <Typewriter
                 words={[
-                  "Data Science & ML Engineer",
                   "System Analyst",
-                  "Data Analyst",
+                  "Data Science & AI Engineer",
+                  "Software Engineer",
                 ]}
                 typingSpeed={75}
                 deletingSpeed={35}
@@ -117,7 +117,7 @@ const Home = () => {
               />
             </p>
             <p className="text-base sm:text-lg text-muted-foreground text-left pt-3 max-w-2xl leading-relaxed font-normal">
-              Firman Pambudiansyah — Data Science and ML Engineer professional with a technical range in machine learning, cloud, and data analytics. Based in Indonesia.
+              Firman Pambudiansyah — System Analyst, Data Science &amp; AI Engineer, and Software Engineer. Bridging business requirements, predictive intelligence, and scalable production systems.
             </p>
 
             {/* mobile_social_icons (Mobile only) */}

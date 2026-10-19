@@ -67,7 +67,7 @@ export function Footer() {
                 FIRMAN PAMBUDIANSYAH
               </span>
               <p className="text-[11px] text-muted-foreground leading-tight">
-                Data Science &amp; AI Engineer
+                System Analyst · AI &amp; Software Engineer
               </p>
             </div>
           </div>

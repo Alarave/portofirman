@@ -1,172 +1,313 @@
-import React from "react";
-import { Database, Layers, GraduationCap, Globe, Cpu, Check } from "lucide-react";
+import React, { useState } from "react";
+import {
+  Cpu,
+  Database,
+  Layers,
+  GraduationCap,
+  Globe,
+  Terminal,
+  Activity,
+  Workflow,
+  Server,
+  Code2,
+  CheckCircle2,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { motion, useMotionValue, useTransform, animate, useInView } from "framer-motion";
-import { useRef, useEffect } from "react";
+import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 import gunadarmaLogo from "@/assets/logo/gunadarma_logo.jpg";
 import sman5Logo from "@/assets/logo/sman5_logo.png";
 import { SkillsShowcase } from "@/components/ui/skills-showcase";
-
-function AnimatedCounter({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true });
-  const count = useMotionValue(0);
-  const rounded = useTransform(count, (latest) => Math.round(latest));
-
-  useEffect(() => {
-    if (isInView) {
-      const controls = animate(count, value, { duration: 1.2, ease: "easeOut" });
-      return controls.stop;
-    }
-  }, [isInView, count, value]);
-
-  return <motion.span ref={ref}>{rounded}</motion.span>;
-}
 
 const languages = [
   { name: "Indonesian", level: 100, proficiency: "Native / Fluent", flag: "🇮🇩" },
   { name: "English", level: 75, proficiency: "Professional Working", flag: "🇺🇸" },
 ];
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.15,
-      duration: 0.5,
-    },
-  }),
+interface BentoCardProps {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}
+
+const BentoCard: React.FC<BentoCardProps> = ({ children, className = "", delay = 0 }) => {
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.5, delay }}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className={cn(
+        "group relative rounded-3xl border border-border/70 dark:border-white/[0.08] bg-card/70 dark:bg-[#0c0e12]/80 backdrop-blur-md p-6 sm:p-8 lg:p-9 overflow-hidden transition-all duration-300 hover:border-primary/40 dark:hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/5",
+        className
+      )}
+    >
+      {/* Interactive cursor spotlight */}
+      <div
+        className="pointer-events-none absolute -inset-px rounded-3xl transition-opacity duration-300"
+        style={{
+          opacity: isHovered ? 1 : 0,
+          background: `radial-gradient(450px circle at ${mousePos.x}px ${mousePos.y}px, hsl(var(--primary) / 0.12), transparent 75%)`,
+        }}
+        aria-hidden="true"
+      />
+      <div className="relative z-10 flex flex-col justify-between h-full">
+        {children}
+      </div>
+    </motion.div>
+  );
 };
 
 export const Expertise: React.FC = () => {
   return (
     <section className="py-28 sm:py-36 bg-background space-y-16 sm:space-y-24" id="expertise">
-      {/* ── CORE EXPERTISE ── */}
+      {/* ── CORE EXPERTISE (AGENCY-GRADE BENTO GRID) ── */}
       <div className="container px-4 mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16 space-y-3 sm:space-y-4">
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground">
-            Core Expertise
-          </h2>
-          <p className="text-muted-foreground text-sm sm:text-base md:text-lg">
-            Practical technical capabilities grounded in laboratory research, enterprise experience, and full-stack software development.
-          </p>
+        {/* Section Header with Engineering Coordinates */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+          <div className="space-y-3 max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-mono font-semibold tracking-wider uppercase">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              SYSTEM CAPABILITIES &amp; ARCHITECTURE
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
+              Core Technical Expertise
+            </h2>
+            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+              Production-grade technical capabilities grounded in supercomputing laboratory research, deterministic statistical modeling, and full-stack software systems.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground self-start md:self-end bg-muted/40 border border-border/40 px-3.5 py-2 rounded-xl">
+            <Terminal className="w-3.5 h-3.5 text-primary" />
+            <span>ENV: PRODUCTION · VERIFIED</span>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-          {/* Card 1: Deep Learning & HPC */}
-          <motion.div
-            custom={0}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={cardVariants}
-            className="group relative p-6 sm:p-8 rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm hover:border-primary/50 transition-all duration-300 flex flex-col justify-between hover:shadow-xl hover:shadow-primary/5"
-          >
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+          {/* Bento 1: Deep Learning & HPC Systems (Wide Col 7) */}
+          <BentoCard className="lg:col-span-7 flex flex-col justify-between" delay={0.05}>
             <div>
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:scale-110 transition-transform duration-300">
-                <Cpu className="w-6 h-6" />
+              <div className="flex items-center justify-between gap-4 mb-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-semibold tracking-wide">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                  <span>NVIDIA DGX A100 · 8x SXM4</span>
+                </div>
+                <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:scale-105 transition-transform duration-300">
+                  <Cpu className="w-5 h-5" />
+                </div>
               </div>
-              <h3 className="text-xl font-bold mb-2.5 text-foreground group-hover:text-primary transition-colors">
-                Deep Learning &amp; HPC
+
+              <h3 className="text-xl sm:text-2xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
+                Deep Learning &amp; HPC Systems
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6">
-                Hands-on model implementation and hardware acceleration on NVIDIA DGX infrastructure. Mentoring students in deep learning architectures, loss optimization, and practical RAG pipelines.
+                Hardware-accelerated machine learning on enterprise supercomputing infrastructure. Specializing in multi-GPU distributed training, loss surface optimization, and high-throughput model inferencing.
               </p>
+
+              {/* Recessed Telemetry Box */}
+              <div className="my-5 rounded-2xl border border-border/60 bg-muted/30 dark:bg-black/40 p-4 font-mono text-xs space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-border/40 text-[11px] text-muted-foreground">
+                  <div className="flex items-center gap-1.5">
+                    <Terminal className="w-3.5 h-3.5 text-primary" />
+                    <span>dgx-a100.gunadarma.ac.id</span>
+                  </div>
+                  <span className="text-emerald-500 font-semibold">400 Gb/s InfiniBand</span>
+                </div>
+                <div className="grid grid-cols-2 gap-3 text-[11px]">
+                  <div>
+                    <p className="text-muted-foreground uppercase text-[10px] tracking-wider">Architecture</p>
+                    <p className="font-semibold text-foreground">8x A100-SXM4 (640GB VRAM)</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground uppercase text-[10px] tracking-wider">Interconnect</p>
+                    <p className="font-semibold text-foreground">NVLink 600 GB/s Bi-dir</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground uppercase text-[10px] tracking-wider">Compute Precision</p>
+                    <p className="font-semibold text-foreground">TF32 / FP16 Tensor Cores</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground uppercase text-[10px] tracking-wider">Distributed Stack</p>
+                    <p className="font-semibold text-foreground">PyTorch DDP + FlashAttention</p>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div className="pt-4 border-t border-border/40 space-y-2">
-              <div className="flex items-start gap-2 text-xs text-foreground/90 font-medium">
-                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span>NVIDIA DGX GPU Acceleration &amp; CUDA</span>
+            {/* Concrete Highlight Rows */}
+            <div className="space-y-2.5 pt-4 border-t border-border/50">
+              <div className="flex items-start gap-2.5 text-xs text-foreground/90 font-medium">
+                <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary font-mono text-[10px] font-bold shrink-0 mt-0.5">HPC</span>
+                <span>Supercomputer workload orchestration, CUDA memory allocation, and kernel optimization</span>
               </div>
-              <div className="flex items-start gap-2 text-xs text-foreground/90 font-medium">
-                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span>Neural Network Architectures (LSTM, CNN, Transformers)</span>
+              <div className="flex items-start gap-2.5 text-xs text-foreground/90 font-medium">
+                <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary font-mono text-[10px] font-bold shrink-0 mt-0.5">MODELS</span>
+                <span>Anti-Leakage CEEMDAN signal decomposition, Transformers, CNNs, and multimodal grounding</span>
               </div>
-              <div className="flex items-start gap-2 text-xs text-foreground/90 font-medium">
-                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span>Retrieval-Augmented Generation (RAG) &amp; Vector Search</span>
+              <div className="flex items-start gap-2.5 text-xs text-foreground/90 font-medium">
+                <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary font-mono text-[10px] font-bold shrink-0 mt-0.5">MENTOR</span>
+                <span>DGX Laboratory Assistant guiding 100+ students in practical deep learning model training</span>
               </div>
             </div>
-          </motion.div>
+          </BentoCard>
 
-          {/* Card 2: Data Science & Analytics */}
-          <motion.div
-            custom={1}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={cardVariants}
-            className="group relative p-6 sm:p-8 rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm hover:border-primary/50 transition-all duration-300 flex flex-col justify-between hover:shadow-xl hover:shadow-primary/5"
-          >
+          {/* Bento 2: Predictive Analytics & Statistical Engines (Col 5) */}
+          <BentoCard className="lg:col-span-5 flex flex-col justify-between" delay={0.15}>
             <div>
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:scale-110 transition-transform duration-300">
-                <Database className="w-6 h-6" />
+              <div className="flex items-center justify-between gap-4 mb-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 font-mono text-[11px] font-semibold tracking-wide">
+                  <Activity className="w-3.5 h-3.5 text-blue-500" />
+                  <span>CRISP-DM CYCLE</span>
+                </div>
+                <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:scale-105 transition-transform duration-300">
+                  <Database className="w-5 h-5" />
+                </div>
               </div>
-              <h3 className="text-xl font-bold mb-2.5 text-foreground group-hover:text-primary transition-colors">
-                Data Science &amp; Analytics
+
+              <h3 className="text-xl sm:text-2xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
+                Predictive Analytics &amp; Statistical Engines
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6">
-                Building verified data pipelines, statistical calculation engines, and predictive models. Managing data integrity workflows and implementing WHO anthropometric Z-score standards.
+                Building deterministic calculation pipelines, leakage-free time-series models, and empirical statistical benchmarks.
               </p>
+
+              {/* Inset Math / Formula Box */}
+              <div className="my-5 rounded-2xl border border-border/60 bg-muted/30 dark:bg-black/40 p-4 font-mono text-xs space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-border/40 text-[11px] text-muted-foreground">
+                  <span className="font-semibold text-primary">WHO LMS Growth Engine</span>
+                  <span className="text-[10px] bg-primary/10 px-2 py-0.5 rounded text-primary font-mono">SD [-3, +3]</span>
+                </div>
+                <div className="bg-background/80 rounded-lg p-2.5 border border-border/40 text-center font-mono text-[11px] text-foreground font-semibold">
+                  Z = [((X / M)^L) - 1] / (L · S)
+                </div>
+                <div className="flex items-center justify-between text-[11px] pt-1">
+                  <span className="text-muted-foreground">Diebold-Mariano Test</span>
+                  <span className="font-bold text-emerald-500 font-mono">p &lt; 0.05 (Sig.)</span>
+                </div>
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="text-muted-foreground">MDA Directional Accuracy</span>
+                  <span className="font-bold text-primary font-mono">64.2%</span>
+                </div>
+              </div>
             </div>
 
-            <div className="pt-4 border-t border-border/40 space-y-2">
-              <div className="flex items-start gap-2 text-xs text-foreground/90 font-medium">
-                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span>Data Integrity Verification &amp; Automated ETL</span>
+            {/* Concrete Highlight Rows */}
+            <div className="space-y-2.5 pt-4 border-t border-border/50">
+              <div className="flex items-start gap-2.5 text-xs text-foreground/90 font-medium">
+                <span className="px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-500 font-mono text-[10px] font-bold shrink-0 mt-0.5">LEAKAGE-FREE</span>
+                <span>Anti-Leakage split protocol: dataset partitioned strictly before signal decomposition</span>
               </div>
-              <div className="flex items-start gap-2 text-xs text-foreground/90 font-medium">
-                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span>Statistical Calculation Engines (WHO LMS / Z-Scores)</span>
+              <div className="flex items-start gap-2.5 text-xs text-foreground/90 font-medium">
+                <span className="px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-500 font-mono text-[10px] font-bold shrink-0 mt-0.5">HEALTH</span>
+                <span>Deterministic WHO anthropometric classification engine deployed for Posyandu Kenanga</span>
               </div>
-              <div className="flex items-start gap-2 text-xs text-foreground/90 font-medium">
-                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span>Time-Series Forecasting &amp; Exploratory Data Analysis</span>
+              <div className="flex items-start gap-2.5 text-xs text-foreground/90 font-medium">
+                <span className="px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-500 font-mono text-[10px] font-bold shrink-0 mt-0.5">TABULAR SOTA</span>
+                <span>Benchmarking gradient boosting against deep tabular models (CatBoost vs TabPFN)</span>
               </div>
             </div>
-          </motion.div>
+          </BentoCard>
 
-          {/* Card 3: Full-Stack Web Development */}
-          <motion.div
-            custom={2}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={cardVariants}
-            className="group relative p-6 sm:p-8 rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm hover:border-primary/50 transition-all duration-300 flex flex-col justify-between hover:shadow-xl hover:shadow-primary/5"
-          >
+          {/* Bento 3: Full-Stack Systems & Production Architecture (Panoramic Col 12) */}
+          <BentoCard className="lg:col-span-12 flex flex-col justify-between" delay={0.25}>
             <div>
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-5 group-hover:scale-110 transition-transform duration-300">
-                <Layers className="w-6 h-6" />
+              <div className="flex items-center justify-between gap-4 mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 font-mono text-[11px] font-semibold tracking-wide">
+                  <Layers className="w-3.5 h-3.5 text-violet-500" />
+                  <span>MODULAR MONOLITH &amp; PRODUCTION UX</span>
+                </div>
+                <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:scale-105 transition-transform duration-300">
+                  <Layers className="w-5 h-5" />
+                </div>
               </div>
-              <h3 className="text-xl font-bold mb-2.5 text-foreground group-hover:text-primary transition-colors">
-                Full-Stack Engineering
-              </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6">
-                Developing structured, maintainable web applications from database schemas to responsive interfaces. Focused on robust backend logic, audit trails, and automated report generation.
-              </p>
-            </div>
 
-            <div className="pt-4 border-t border-border/40 space-y-2">
-              <div className="flex items-start gap-2 text-xs text-foreground/90 font-medium">
-                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span>Full-Stack Development with Laravel, Livewire &amp; React</span>
-              </div>
-              <div className="flex items-start gap-2 text-xs text-foreground/90 font-medium">
-                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span>Relational Database Schema Design &amp; Optimization</span>
-              </div>
-              <div className="flex items-start gap-2 text-xs text-foreground/90 font-medium">
-                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span>Automated Document Generation (PDF &amp; Excel Reports)</span>
+              <h3 className="text-xl sm:text-2xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
+                Full-Stack Systems &amp; Production Architecture
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-3xl mb-6">
+                Translating data science engines into resilient, responsive web applications with strict schema integrity, role-based access control, and automated document delivery pipelines.
+              </p>
+
+              {/* 3-Column Architecture Matrix */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 my-4">
+                <div className="rounded-2xl border border-border/60 bg-muted/20 dark:bg-black/30 p-4 sm:p-5 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-foreground">
+                    <Server className="w-4 h-4 text-primary" />
+                    <span>01. Backend &amp; Data Contracts</span>
+                  </div>
+                  <ul className="text-xs text-muted-foreground space-y-2 leading-relaxed">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                      <span>Laravel 11 / PHP 8.2 &amp; Node.js REST services</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                      <span>Relational schemas (PostgreSQL / MySQL) with ACID integrity</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                      <span>Role-based access control (RBAC) &amp; automated audit logging</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="rounded-2xl border border-border/60 bg-muted/20 dark:bg-black/30 p-4 sm:p-5 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-foreground">
+                    <Code2 className="w-4 h-4 text-primary" />
+                    <span>02. Frontend &amp; Interaction Engine</span>
+                  </div>
+                  <ul className="text-xs text-muted-foreground space-y-2 leading-relaxed">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                      <span>React 18, TypeScript 5.8, Tailwind CSS, shadcn/ui</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                      <span>Route-level code splitting &amp; Framer Motion micro-animations</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                      <span>WCAG AA accessibility, keyboard navigation &amp; dark mode</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="rounded-2xl border border-border/60 bg-muted/20 dark:bg-black/30 p-4 sm:p-5 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-foreground">
+                    <Workflow className="w-4 h-4 text-primary" />
+                    <span>03. Automation &amp; Deliverables</span>
+                  </div>
+                  <ul className="text-xs text-muted-foreground space-y-2 leading-relaxed">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                      <span>Server-side PDF generation &amp; batch Excel export engines</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                      <span>Asynchronous worker queues &amp; transaction lifecycle control</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                      <span>Interactive analytical dashboards (Chart.js &amp; Recharts)</span>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
-          </motion.div>
+          </BentoCard>
         </div>
       </div>
 

@@ -139,15 +139,15 @@ export const Expertise: React.FC = () => {
             <div className="pt-4 border-t border-border/40 space-y-2.5">
               <div className="flex items-start gap-2 text-xs text-foreground/90 font-medium leading-relaxed">
                 <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span><strong className="font-semibold text-foreground">HPC Infrastructure:</strong> DGX Lab Assistant mentoring 100+ students on multi-GPU PyTorch &amp; CUDA.</span>
+                <span><strong className="font-semibold text-foreground">High-Performance Deep Learning:</strong> Instructed PyTorch model training, CUDA execution, and memory allocation on NVIDIA DGX A100 supercomputer clusters.</span>
               </div>
               <div className="flex items-start gap-2 text-xs text-foreground/90 font-medium leading-relaxed">
                 <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span><strong className="font-semibold text-foreground">Predictive Analytics:</strong> Anti-Leakage CEEMDAN-LSTM forecasting and Diebold-Mariano tests.</span>
+                <span><strong className="font-semibold text-foreground">Time-Series Forecasting:</strong> Engineered CEEMDAN-LSTM pipelines with strict pre-decomposition train-test partitioning and Diebold-Mariano statistical significance testing (p &lt; 0.05).</span>
               </div>
               <div className="flex items-start gap-2 text-xs text-foreground/90 font-medium leading-relaxed">
                 <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span><strong className="font-semibold text-foreground">Deterministic Engines:</strong> Algorithmic WHO LMS Z-score nutrition engine for maternal-child health.</span>
+                <span><strong className="font-semibold text-foreground">Biostatistical Analytics:</strong> Implemented WHO Child Growth Standards (LMS Z-score formula) for automated infant nutritional status classification.</span>
               </div>
             </div>
           </motion.div>

@@ -12,7 +12,11 @@ export function ThemeToggle() {
       window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   const toggleTheme = () => {
-    setTheme(isDark ? "light" : "dark");
+    const currentlyDark =
+      typeof document !== "undefined"
+        ? document.documentElement.classList.contains("dark")
+        : isDark;
+    setTheme(currentlyDark ? "light" : "dark");
   };
 
   return (
@@ -20,12 +24,12 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={toggleTheme}
-      className="h-8 w-8 rounded-full hover:bg-muted/40 transition-colors"
+      className="h-9 w-9 twin-pill bg-card hover:bg-[#fff3a8] dark:hover:bg-primary/20 text-foreground"
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       title={`Switch to ${isDark ? "light" : "dark"} mode`}
     >
-      <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0 text-foreground" />
-      <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100 text-foreground" />
+      <Sun className="h-[18px] w-[18px] block dark:hidden text-foreground" />
+      <Moon className="h-[18px] w-[18px] hidden dark:block text-foreground" />
       <span className="sr-only">Toggle theme</span>
     </Button>
   );

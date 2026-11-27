@@ -11,6 +11,13 @@ import sertif10 from "@/assets/sertif/sertif10.png";
 import sertif11 from "@/assets/sertif/sertif11.jpg";
 import sertif12 from "@/assets/sertif/sertif12.jpg";
 import sertif13 from "@/assets/sertif/sertif13.jpg";
+import sertif14 from "@/assets/sertif/sertif14.webp";
+import sertif15 from "@/assets/sertif/sertif15.webp";
+import sertif16 from "@/assets/sertif/sertif16.webp";
+import sertif17 from "@/assets/sertif/sertif17.webp";
+import sertif18 from "@/assets/sertif/sertif18.webp";
+import sertif19 from "@/assets/sertif/sertif19.webp";
+import sertif20 from "@/assets/sertif/sertif20.webp";
 
 export interface CertificationItem {
   id: string;
@@ -26,6 +33,76 @@ export interface CertificationItem {
 }
 
 export const certificationsData: CertificationItem[] = [
+  {
+    id: "fgd-pdrb-jawa-xai-2026",
+    title: "FGD Team Project: Prediksi Pertumbuhan Ekonomi Pulau Jawa Menggunakan Model Standalone, Hibrida, dan Explainable AI (XAI)",
+    issuer: "HPC Universitas Gunadarma · UG-AI-CoE",
+    year: "2026",
+    icon: sertif20,
+    isImage: true,
+    description: "Sertifikat peserta (No. 010.13/HPC/UG/XI/2026, 21 November 2026, 180 menit) pada kegiatan Forum Group Discussion: Team Project MK Praktikum Unggulan (Praktikum DGX). Membahas prediksi pertumbuhan ekonomi (PDRB) Pulau Jawa menggunakan model ekonometrika (ARIMA, VAR), machine learning (ANN, Random Forest, XGBoost), model hibrida dengan baseline Naive Random Walk, evaluasi multi-metrik (RMSE, MAPE, Theil's U, Diebold-Mariano Test, Directional Accuracy), dan SHAP.",
+    skills: ["Time Series", "XGBoost", "Random Forest", "SHAP", "Diebold-Mariano", "CRISP-DM"],
+  },
+  {
+    id: "fgd-deteksi-cacat-sekrup-efficientad-anomalydino-2026",
+    title: "FGD Team Project: Deteksi dan Lokalisasi Cacat Visual Komponen Sekrup Menggunakan EfficientAD dan AnomalyDINO",
+    issuer: "HPC Universitas Gunadarma · UG-AI-CoE",
+    year: "2026",
+    icon: sertif19,
+    isImage: true,
+    description: "Sertifikat peserta (No. 010.11/HPC/UG/XI/2026, 14 November 2026, 180 menit) pada kegiatan Forum Group Discussion: Team Project MK Praktikum Unggulan (Praktikum DGX). Menerapkan metode anomaly detection menggunakan EfficientAD dan AnomalyDINO untuk deteksi serta lokalisasi cacat komponen sekrup dengan metrik AUROC, F1-Score, dan Pixel-Level Mean IoU.",
+    skills: ["Anomaly Detection", "Computer Vision", "EfficientAD", "AnomalyDINO", "Mean IoU", "CRISP-DM"],
+  },
+  {
+    id: "fgd-mentor-deteksi-sawit-faster-rcnn-yolov11-2026",
+    title: "FGD Team Project (Mentor): Evaluasi Faster R-CNN dan YOLOv11 pada Deteksi Kematangan Buah Sawit",
+    issuer: "HPC Universitas Gunadarma · UG-AI-CoE",
+    year: "2026",
+    icon: sertif18,
+    isImage: true,
+    description: "Sertifikat sebagai Mentor (No. 010.6/HPC/UG/X/2026, 31 Oktober 2026, 180 menit) pada kegiatan Forum Group Discussion: Team Project MK Praktikum Unggulan (Praktikum DGX). Membimbing studi komparatif arsitektur two-stage (Faster R-CNN) dan one-stage (YOLOv11) untuk deteksi kematangan buah sawit dengan metrik Precision, Recall, IoU, AP, mAP50, dan mAP50-95.",
+    skills: ["Mentoring", "Object Detection", "YOLOv11", "Faster R-CNN", "Computer Vision", "mAP"],
+  },
+  {
+    id: "fgd-absa-xlm-roberta-llama-yogyakarta-2026",
+    title: "FGD Team Project: Analisis Komparatif XLM-RoBERTa dan LLaMA untuk Aspect-Based Sentiment Analysis Ulasan Wisata Yogyakarta",
+    issuer: "HPC Universitas Gunadarma · UG-AI-CoE",
+    year: "2026",
+    icon: sertif17,
+    isImage: true,
+    description: "Sertifikat peserta (No. 010.5/HPC/UG/X/2026, 24 Oktober 2026, 180 menit) pada kegiatan Forum Group Discussion: Team Project MK Praktikum Unggulan (Praktikum DGX). Membandingkan XLM-RoBERTa dengan LoRA dan LLaMA menggunakan few-shot prompting untuk Aspect-Based Sentiment Analysis (ABSA) ulasan wisata sejarah Yogyakarta dengan metrik Accuracy, Macro F1-Score, Precision, dan Recall.",
+    skills: ["NLP", "ABSA", "XLM-RoBERTa", "LoRA", "LLaMA", "CRISP-DM"],
+  },
+  {
+    id: "usb-2026-juara-3-implementasi-penambangan-data",
+    title: "Juara 3 Implementasi Penambangan Data (USB 2026)",
+    issuer: "Universitas Gunadarma · FIKTI · USB 2026",
+    year: "2026",
+    icon: sertif14,
+    isImage: true,
+    description: "Sertifikat penghargaan Juara Tiga sebagai anggota tim chipmunk sigma dalam kategori Implementasi Penambangan Data pada ajang Unlimited Software Building (USB) 2026 bertema Ekosistem Digital Cerdas untuk Masa Depan Indonesia yang Inklusif dan Berkelanjutan, diselenggarakan oleh Fakultas Ilmu Komputer dan Teknologi Informasi (FIKTI) Universitas Gunadarma.",
+    skills: ["Data Mining", "Machine Learning", "Python", "Data Analysis", "Model Evaluation"],
+  },
+  {
+    id: "usb-2026-peserta-implementasi-penambangan-data",
+    title: "Peserta Implementasi Penambangan Data (USB 2026)",
+    issuer: "Universitas Gunadarma · FIKTI · USB 2026",
+    year: "2026",
+    icon: sertif15,
+    isImage: true,
+    description: "Sertifikat partisipasi sebagai peserta dalam kategori lomba Implementasi Penambangan Data pada penyelenggaraan Unlimited Software Building (USB) 2026 bertema Ekosistem Digital Cerdas untuk Masa Depan Indonesia yang Inklusif dan Berkelanjutan di Fakultas Ilmu Komputer dan Teknologi Informasi (FIKTI) Universitas Gunadarma.",
+    skills: ["Data Mining", "Data Preprocessing", "Machine Learning", "Python"],
+  },
+  {
+    id: "usb-2026-peserta-pengembangan-perangkat-lunak",
+    title: "Peserta Pengembangan Perangkat Lunak (USB 2026)",
+    issuer: "Universitas Gunadarma · FIKTI · USB 2026",
+    year: "2026",
+    icon: sertif16,
+    isImage: true,
+    description: "Sertifikat partisipasi sebagai peserta dalam kategori lomba Pengembangan Perangkat Lunak pada penyelenggaraan Unlimited Software Building (USB) 2026 bertema Ekosistem Digital Cerdas untuk Masa Depan Indonesia yang Inklusif dan Berkelanjutan di Fakultas Ilmu Komputer dan Teknologi Informasi (FIKTI) Universitas Gunadarma.",
+    skills: ["Software Engineering", "Full Stack Development", "System Design", "UI/UX"],
+  },
   {
     id: "dicoding-belajar-dasar-data-science",
     title: "Belajar Dasar Data Science",
@@ -123,16 +200,6 @@ export const certificationsData: CertificationItem[] = [
     isImage: true,
     description: "In-depth certification focused on data analysis techniques, statistical methods, and analytics tools. Covers data visualization, exploratory data analysis, and deriving actionable insights from complex datasets.",
     skills: ["Data Analysis", "Statistics", "Data Visualization", "Excel", "SQL", "Power BI"],
-  },
-  {
-    id: "sap-s4hana",
-    title: "SAP S/4HANA Business Process Simulation Program",
-    issuer: "SAP",
-    year: "2024",
-    icon: sertif1,
-    isImage: true,
-    description: "Official SAP certification program covering S/4HANA business process simulation including procurement, sales, manufacturing, and warehouse management modules.",
-    skills: ["SAP S/4HANA", "ERP", "Business Process", "Procurement", "Sales", "Manufacturing"],
   },
   {
     id: "gdsc-info-session",

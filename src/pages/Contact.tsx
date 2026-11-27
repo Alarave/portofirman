@@ -46,7 +46,7 @@ const waDisplayValue = rawWhatsApp
   : "Chat via WhatsApp";
 const waHref = rawWhatsApp
   ? `https://wa.me/${rawWhatsApp.replace(/[^0-9]/g, "")}`
-  : "#contact-form";
+  : `mailto:${contactEmail}`;
 const contactLocation = import.meta.env.VITE_CONTACT_LOCATION || "Jakarta Pusat, Indonesia";
 
 const contactInfo = [
@@ -128,23 +128,35 @@ export const ContactSection = () => {
   return (
     <>
       {/* ── Hero Section ── */}
-      <section className="pt-28 md:pt-36 pb-28 md:pb-36 relative">
+      <section className="pt-20 md:pt-28 pb-16 md:pb-24 relative">
 
         <div className="container relative text-center space-y-5">
 
-          <div className="animate-slide-up opacity-0 pt-2" style={{ animationDelay: "0.2s" }}>
-            <h1 className="text-4xl md:text-6xl font-black text-foreground tracking-tight leading-tight">
-              Let's build something<br /><em className="not-italic text-primary">great together.</em>
+          <div className="animate-slide-up opacity-0 pt-1" style={{ animationDelay: "0.2s" }}>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-foreground tracking-tight leading-tight">
+              Let's build something<br />
+              <span className="relative inline-block pb-3">
+                great together.
+                <svg
+                  viewBox="0 0 280 16"
+                  preserveAspectRatio="none"
+                  className="absolute -bottom-1 left-0 w-full h-2.5 text-primary pointer-events-none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 11 C 78 4, 185 15, 277 7"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
             </h1>
           </div>
-          <div className="animate-slide-up opacity-0" style={{ animationDelay: "0.15s" }}>
-            <span className="inline-block text-xs sm:text-sm font-semibold text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
-              Available for opportunities
-            </span>
-          </div>
           <div className="animate-slide-up opacity-0" style={{ animationDelay: "0.3s" }}>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-medium">
-              Open to full-time roles, freelance projects, and collaborations.
+            <p className="text-muted-foreground max-w-2xl mx-auto text-lg sm:text-xl leading-relaxed font-normal">
+              Open to full-time roles and project collaborations.
             </p>
           </div>
         </div>
@@ -159,8 +171,7 @@ export const ContactSection = () => {
             <div className="space-y-8">
               {/* Section Title */}
               <div className="animate-fade-in opacity-0" style={{ animationDelay: "0.1s" }}>
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 flex items-center gap-2">
-                  <span className="w-1 h-7 bg-primary rounded-full" aria-hidden="true" />
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
                   Contact Information
                 </h2>
                 <p className="text-sm text-muted-foreground">
@@ -176,7 +187,7 @@ export const ContactSection = () => {
                     className="animate-slide-up opacity-0"
                     style={{ animationDelay: `${0.2 + idx * 0.1}s` }}
                   >
-                    <Card className="group hover:border-primary/40 hover:shadow-xl transition-all duration-300 overflow-hidden">
+                    <Card className="twin-panel group bg-card/95 overflow-hidden">
                       <CardContent className="p-0">
                         <a
                           href={item.href || "#"}
@@ -187,7 +198,7 @@ export const ContactSection = () => {
                         >
                           <div
                             className={cn(
-                              "w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300 bg-gradient-to-br",
+                              "w-14 h-14 rounded-xl border-2 border-foreground/75 shadow-[2px_3px_0px_hsl(var(--foreground)/0.75)] flex items-center justify-center shrink-0 bg-gradient-to-br",
                               item.color
                             )}
                           >
@@ -198,7 +209,7 @@ export const ContactSection = () => {
                           </div>
 
                           <div className="flex-1 min-w-0">
-                            <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1">
+                            <p className="text-xs text-muted-foreground font-mono font-bold uppercase tracking-wider mb-1">
                               {item.label}
                             </p>
                             <p className="text-base md:text-lg font-bold text-foreground truncate group-hover:text-primary transition-colors">
@@ -211,7 +222,7 @@ export const ContactSection = () => {
                           </div>
 
                           <ExternalLink
-                            className="h-5 w-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                            className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-all shrink-0"
                             aria-hidden="true"
                           />
                         </a>
@@ -226,7 +237,7 @@ export const ContactSection = () => {
                 className="animate-slide-up opacity-0"
                 style={{ animationDelay: "0.5s" }}
               >
-                <Card className="bg-gradient-to-br from-muted/50 to-muted/20 border-border/50">
+                <Card className="twin-panel bg-card/95">
                   <CardContent className="p-5 md:p-6">
                     <h3 className="font-bold text-foreground mb-4 flex items-center gap-2 text-base">
                       <Clock className="h-5 w-5 text-primary" aria-hidden="true" />
@@ -235,7 +246,7 @@ export const ContactSection = () => {
                     <div className="space-y-3">
                       {availabilityInfo.map((info) => (
                         <div key={info.title} className="flex items-start gap-3">
-                          <div className="w-10 h-10 bg-background rounded-xl flex items-center justify-center shrink-0 border border-border shadow-sm">
+                          <div className="w-10 h-10 bg-background rounded-xl flex items-center justify-center shrink-0 border-2 border-foreground/70 shadow-[2px_2px_0px_hsl(var(--foreground)/0.7)]">
                             <info.icon className="h-5 w-5 text-primary" aria-hidden="true" />
                           </div>
                           <div>
@@ -263,14 +274,13 @@ export const ContactSection = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(
-                        "group w-14 h-14 rounded-2xl flex items-center justify-center text-muted-foreground border-2 border-border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                        social.bgColor,
+                        "twin-pill group w-14 h-14 flex items-center justify-center text-foreground bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                         social.color
                       )}
                       aria-label={`Visit my ${social.label} profile`}
                     >
                       <social.icon
-                        className="h-6 w-6 transition-transform group-hover:scale-110 group-hover:rotate-6"
+                        className="h-6 w-6 transition-transform group-hover:scale-110"
                         aria-hidden="true"
                       />
                     </a>
@@ -286,8 +296,7 @@ export const ContactSection = () => {
                 className="animate-fade-in opacity-0"
                 style={{ animationDelay: "0.2s" }}
               >
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
-                  <span className="w-1 h-7 bg-primary rounded-full" aria-hidden="true" />
+                <h2 className="text-2xl md:text-3xl font-bold text-foreground">
                   Location
                 </h2>
               </div>
@@ -297,7 +306,7 @@ export const ContactSection = () => {
                 className="animate-slide-up opacity-0"
                 style={{ animationDelay: "0.3s" }}
               >
-                <Card className="overflow-hidden border-border/50 shadow-xl hover:shadow-2xl transition-shadow duration-300">
+                <Card className="twin-panel overflow-hidden bg-card/95">
                   <CardContent className="p-0">
                     {/* Google Maps Embed */}
                     <div className="aspect-square w-full relative">
@@ -317,10 +326,10 @@ export const ContactSection = () => {
                     </div>
 
                     {/* Map Info Footer */}
-                    <div className="p-5 md:p-6 bg-background border-t border-border">
+                    <div className="p-5 md:p-6 bg-card border-t border-foreground/15">
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center shrink-0">
-                          <MapPin className="h-6 w-6 text-primary" aria-hidden="true" />
+                        <div className="w-12 h-12 bg-[#d6e8ff] dark:bg-primary/20 border-2 border-foreground/75 rounded-xl flex items-center justify-center shrink-0">
+                          <MapPin className="h-6 w-6 text-[#2a2620] dark:text-primary" aria-hidden="true" />
                         </div>
                         <div className="flex-1">
                           <h4 className="font-bold text-foreground text-base">Jakarta Pusat</h4>
@@ -331,10 +340,10 @@ export const ContactSection = () => {
                             href="https://www.google.com/maps/search/?api=1&query=Jakarta+Pusat+Indonesia"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-sm text-primary hover:underline mt-2 font-medium group"
+                            className="inline-flex items-center gap-2 text-xs font-mono font-bold text-primary hover:underline mt-2 group"
                           >
                             <Globe className="h-4 w-4 transition-transform group-hover:rotate-12" aria-hidden="true" />
-                            Open in Google Maps
+                            [open in google maps]
                           </a>
                         </div>
                       </div>
@@ -348,9 +357,9 @@ export const ContactSection = () => {
                 className="animate-slide-up opacity-0"
                 style={{ animationDelay: "0.4s" }}
               >
-                <Card className="bg-gradient-to-br from-primary/10 via-cyan-500/5 to-transparent border-primary/20 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <Card className="twin-panel bg-[#fff3a8]/65 dark:bg-card/95">
                   <CardContent className="p-6 md:p-8 text-center space-y-5">
-                    <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto shadow-lg animate-float">
+                    <div className="w-16 h-16 bg-primary border-2 border-foreground/85 shadow-[3px_4px_0px_hsl(var(--foreground)/0.85)] rounded-2xl flex items-center justify-center mx-auto animate-float">
                       <Send className="h-8 w-8 text-primary-foreground" aria-hidden="true" />
                     </div>
                     <div>
@@ -358,19 +367,16 @@ export const ContactSection = () => {
                         Ready to Start a Project?
                       </h3>
                       <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-                        Let's discuss how I can help achieve your data-driven goals with predictive analytics and BI solutions.
+                        Let's discuss your system requirements, machine learning pipeline, or full-stack web application.
                       </p>
                     </div>
-                    <Button
-                      asChild
-                      size="lg"
-                      className="w-full md:w-auto rounded-full px-8 shadow-lg shadow-primary/20 hover:shadow-primary/30 active:scale-95 transition-all"
+                    <a
+                      href={`mailto:${contactEmail}`}
+                      className="twin-pill bg-[#ffde59] dark:bg-primary text-[#2a2620] dark:text-primary-foreground inline-flex items-center justify-center gap-2 px-8 py-3 font-mono text-xs sm:text-sm font-bold"
                     >
-                      <a href={`mailto:${contactEmail}`}>
-                        <Mail className="mr-2 h-5 w-5" aria-hidden="true" />
-                        Send Email Now
-                      </a>
-                    </Button>
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                      Send Email Now
+                    </a>
                   </CardContent>
                 </Card>
               </div>

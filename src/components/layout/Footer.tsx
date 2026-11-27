@@ -1,162 +1,189 @@
 import React from "react";
-import { Mail, Phone, Linkedin, Github } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { Mail, Phone, Linkedin, Github, ArrowUp } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 import profilePhoto from "@/assets/profile-photo.jpg";
+import { FooterCat } from "@/components/ui/FooterCat";
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/#about", label: "About" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#certifications", label: "Certifications" },
-  { href: "/#contact", label: "Contact" },
+  { path: "/", id: "top", label: "Home" },
+  { path: "/about", id: "about", label: "About" },
+  { path: "/experience", id: "experience", label: "Experience" },
+  { path: "/projects", id: "projects", label: "Projects" },
+  { path: "/certifications", id: "certifications", label: "Certifications" },
+  { path: "/contact", id: "contact", label: "Contact" },
 ];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || "firmanpambudiansyah@gmail.com";
   const rawWhatsApp = import.meta.env.VITE_CONTACT_WHATSAPP;
-  const waHref = rawWhatsApp ? `https://wa.me/${rawWhatsApp.replace(/[^0-9]/g, "")}` : "/#contact";
-  const waTarget = rawWhatsApp ? "_blank" : undefined;
-  const waRel = rawWhatsApp ? "noopener noreferrer" : undefined;
+  const hasWhatsApp = Boolean(rawWhatsApp);
+  const waHref = rawWhatsApp ? `https://wa.me/${rawWhatsApp.replace(/[^0-9]/g, "")}` : "/contact";
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (location.pathname === "/" || location.pathname === "") {
-      if (href === "/") {
-        e.preventDefault();
+  const scrollToSection = (id: string) => {
+    const cleanPath = location.pathname.replace(/\/+$/, "") || "/";
+    if (cleanPath === "/" || cleanPath === "") {
+      if (id === "top") {
         window.scrollTo({ top: 0, behavior: "smooth" });
         if (window.location.hash) {
           window.history.replaceState(null, "", window.location.pathname);
         }
         return;
       }
-      if (href.startsWith("/#")) {
-        e.preventDefault();
-        const id = href.replace("/#", "");
-        const el = document.getElementById(id);
-        if (el) {
-          const yOffset = -70;
-          const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-          window.scrollTo({ top: y, behavior: "smooth" });
-        }
+      const el = document.getElementById(id);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({ top: y, behavior: "smooth" });
       }
+    } else {
+      navigate("/", { state: { scrollTo: id } });
     }
+  };
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    scrollToSection(id);
   };
 
   return (
     <footer
       role="contentinfo"
-      className="pt-12 pb-6 bg-background/50 backdrop-blur-sm"
+      className="pt-12 pb-8 border-t-2 border-foreground/15 dark:border-primary/25 bg-card/90"
     >
-      <div className="container grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-border/40">
-        {/* Brand Column */}
-        <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full overflow-hidden ring-1 ring-border/60 bg-muted/30 flex-shrink-0">
-              <img
-                src={profilePhoto}
-                alt="Firman Profile Photo"
-                className="w-full h-full object-cover object-top"
-                loading="lazy"
-              />
+      <div className="container max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-8 md:gap-8 pb-8 border-b border-border/60">
+          {/* Brand Column + Sitting Cat */}
+          <div className="col-span-2 md:col-span-6 space-y-5">
+            <div className="flex items-center gap-4">
+              <div className="twin-panel w-16 h-16 sm:w-[72px] sm:h-[72px] p-1 bg-card overflow-hidden shrink-0 -rotate-2">
+                <img
+                  src={profilePhoto}
+                  alt="Firman Pambudiansyah"
+                  className="w-full h-full object-cover object-top rounded-xl"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="space-y-1">
+                <span className="font-black text-lg sm:text-xl tracking-tight text-foreground block leading-tight">
+                  Firman Pambudiansyah
+                </span>
+                <p className="text-xs sm:text-sm font-semibold text-primary leading-tight">
+                  System Analyst · Data Science &amp; AI · Software Engineer
+                </p>
+              </div>
             </div>
-            <div>
-              <span className="font-semibold text-xs tracking-wider uppercase text-foreground">
-                FIRMAN PAMBUDIANSYAH
-              </span>
-              <p className="text-[11px] text-muted-foreground leading-tight">
-                System Analyst · AI &amp; Software Engineer
-              </p>
-            </div>
+
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-lg">
+              Information Systems undergraduate and NVIDIA DGX lab assistant at Universitas Gunadarma, working in Jakarta, Indonesia.
+            </p>
+
+            {/* Live animated sitting cat filling the lower brand space */}
+            <FooterCat />
           </div>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            Building intelligent machine learning systems, predictive models, and modern data-driven solutions.
-          </p>
-        </div>
 
-        {/* Quick Navigation */}
-        <div>
-          <h3 className="text-xs font-bold tracking-wider uppercase text-foreground mb-4">
-            Navigation
-          </h3>
-          <nav aria-label="Footer navigation links" className="flex flex-col gap-2">
-            {NAV_LINKS.map((link) => (
+          {/* Quick Navigation */}
+          <div className="col-span-1 md:col-span-3">
+            <h3 className="inline-block px-2.5 py-1 rounded-md bg-[#d6e8ff] dark:bg-slate-800 border border-foreground/60 dark:border-primary/50 text-xs font-bold tracking-wider uppercase text-[#2a2620] dark:text-slate-100 mb-4">
+              Navigation
+            </h3>
+            <nav aria-label="Footer navigation links" className="flex flex-col gap-2.5">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.id}
+                  href={link.path}
+                  onClick={(e) => handleNavClick(e, link.id)}
+                  className="text-sm sm:text-[15px] font-semibold text-foreground/80 hover:text-primary hover:underline underline-offset-4 decoration-2 transition-colors w-fit"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          {/* Connect Links */}
+          <div className="col-span-1 md:col-span-3">
+            <h3 className="inline-block px-2.5 py-1 rounded-md bg-[#fff3a8] dark:bg-slate-800 border border-foreground/60 dark:border-primary/50 text-xs font-bold tracking-wider uppercase text-[#2a2620] dark:text-slate-100 mb-4">
+              Connect
+            </h3>
+            <nav aria-label="Footer social links" className="flex flex-col gap-3">
               <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
+                href="https://www.linkedin.com/in/firman-pambudiansyah/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 text-sm sm:text-[15px] font-semibold text-foreground/85 hover:text-primary transition-colors w-fit"
               >
-                {link.label}
+                <span className="twin-pill w-8 h-8 bg-card flex items-center justify-center shrink-0 group-hover:bg-[#d6e8ff] dark:group-hover:bg-primary/20">
+                  <Linkedin className="w-4 h-4 text-primary" aria-hidden="true" />
+                </span>
+                <span>LinkedIn</span>
               </a>
-            ))}
-          </nav>
+              <a
+                href="https://github.com/Alarave"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 text-sm sm:text-[15px] font-semibold text-foreground/85 hover:text-primary transition-colors w-fit"
+              >
+                <span className="twin-pill w-8 h-8 bg-card flex items-center justify-center shrink-0 group-hover:bg-[#ffde59] dark:group-hover:bg-primary/20">
+                  <Github className="w-4 h-4 text-foreground dark:text-primary" aria-hidden="true" />
+                </span>
+                <span>GitHub</span>
+              </a>
+              <a
+                href={`mailto:${contactEmail}`}
+                className="group inline-flex items-center gap-3 text-sm sm:text-[15px] font-semibold text-foreground/85 hover:text-primary transition-colors w-fit"
+              >
+                <span className="twin-pill w-8 h-8 bg-card flex items-center justify-center shrink-0 group-hover:bg-[#ffd3e2] dark:group-hover:bg-primary/20">
+                  <Mail className="w-4 h-4 text-rose-600 dark:text-primary" aria-hidden="true" />
+                </span>
+                <span>Email</span>
+              </a>
+              {hasWhatsApp ? (
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-3 text-sm sm:text-[15px] font-semibold text-foreground/85 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors w-fit"
+                >
+                  <span className="twin-pill w-8 h-8 bg-card flex items-center justify-center shrink-0 group-hover:bg-[#d7f5d9] dark:group-hover:bg-emerald-950/60">
+                    <Phone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  </span>
+                  <span>WhatsApp</span>
+                </a>
+              ) : (
+                <a
+                  href="/contact"
+                  onClick={(e) => handleNavClick(e, "contact")}
+                  className="group inline-flex items-center gap-3 text-sm sm:text-[15px] font-semibold text-foreground/85 hover:text-primary transition-colors w-fit"
+                >
+                  <span className="twin-pill w-8 h-8 bg-card flex items-center justify-center shrink-0 group-hover:bg-[#d7f5d9] dark:group-hover:bg-primary/20">
+                    <Phone className="w-4 h-4 text-primary" aria-hidden="true" />
+                  </span>
+                  <span>Contact</span>
+                </a>
+              )}
+            </nav>
+          </div>
         </div>
 
-        {/* Specializations / Expertise */}
-        <div>
-          <h3 className="text-xs font-bold tracking-wider uppercase text-foreground mb-4">
-            Specialization
-          </h3>
-          <ul className="flex flex-col gap-2 text-xs text-muted-foreground">
-            <li>Machine Learning &amp; Deep Learning</li>
-            <li>Predictive Time-Series Forecasting</li>
-            <li>Large Language Models &amp; Agentic AI</li>
-            <li>Business Intelligence &amp; Analytics</li>
-          </ul>
-        </div>
+        {/* Bottom Bar */}
+        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <span className="text-xs font-mono text-muted-foreground">
+            © {currentYear} Firman Pambudiansyah · Built with React &amp; TypeScript.
+          </span>
 
-        {/* Social Network Links */}
-        <div>
-          <h3 className="text-xs font-bold tracking-wider uppercase text-foreground mb-4">
-            Connect
-          </h3>
-          <nav aria-label="Footer social links" className="flex flex-col gap-2">
-            <a
-              href="https://www.linkedin.com/in/firman-pambudiansyah/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-primary transition-colors duration-200"
-            >
-              <Linkedin className="w-3.5 h-3.5 text-primary/80 group-hover:text-primary transition-colors" aria-hidden="true" />
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com/Alarave"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-primary transition-colors duration-200"
-            >
-              <Github className="w-3.5 h-3.5 text-primary/80 group-hover:text-primary transition-colors" aria-hidden="true" />
-              GitHub
-            </a>
-            <a
-              href={`mailto:${contactEmail}`}
-              className="group inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-primary transition-colors duration-200"
-            >
-              <Mail className="w-3.5 h-3.5 text-primary/80 group-hover:text-primary transition-colors" aria-hidden="true" />
-              Email
-            </a>
-            <a
-              href={waHref}
-              target={waTarget}
-              rel={waRel}
-              className="group inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-emerald-500 transition-colors duration-200"
-            >
-              <Phone className="w-3.5 h-3.5 text-primary/80 group-hover:text-emerald-500 transition-colors" aria-hidden="true" />
-              WhatsApp
-            </a>
-          </nav>
+          <button
+            type="button"
+            onClick={() => scrollToSection("top")}
+            className="twin-pill bg-[#fff3a8] dark:bg-slate-800 text-[#2a2620] dark:text-slate-100 hover:bg-[#ffde59] dark:hover:bg-primary dark:hover:text-primary-foreground px-3 py-1.5 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>back to top</span>
+          </button>
         </div>
-      </div>
-
-      {/* Bottom Bar */}
-      <div className="container pt-6 flex justify-center items-center text-center">
-        <span className="text-xs font-medium text-muted-foreground">
-          © {currentYear} Firman Pambudiansyah. All rights reserved.
-        </span>
       </div>
     </footer>
   );

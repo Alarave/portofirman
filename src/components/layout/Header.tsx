@@ -1,14 +1,13 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Menu, FileText } from "lucide-react";
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "./ThemeToggle";
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
-import logoPortfolio from "@/assets/logo/LOGO PORTOFOLIO.png";
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import profilePhoto from "@/assets/profile-photo.jpg";
 
-const cvFile = "https://drive.google.com/file/d/1AXcL8VjAHFUrzhmVicI0d3VilJ13ixWn/view?usp=drive_link";
+const cvFile = "https://drive.google.com/file/d/1HZEwBFxrQgJNuzcxjivTw42wn8FjbXn4/view?usp=sharing";
 
 const navItems = [
   { path: "/", label: "Home", id: "top" },
@@ -26,26 +25,35 @@ export function Header() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrolled = window.scrollY > 30;
+          setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
 
-      // Scrollspy
-      const sections = navItems.map((item) => item.id);
-      let currentSection = "top";
+          // Scrollspy
+          const sections = navItems.map((item) => item.id);
+          let currentSection = "top";
 
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 200) {
-            currentSection = section;
+          for (const section of sections) {
+            const el = document.getElementById(section);
+            if (el) {
+              const rect = el.getBoundingClientRect();
+              if (rect.top <= 200) {
+                currentSection = section;
+              }
+            }
           }
-        }
+          setActiveSection((prev) => (prev !== currentSection ? currentSection : prev));
+          ticking = false;
+        });
+        ticking = true;
       }
-      setActiveSection(currentSection);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -55,10 +63,10 @@ export function Header() {
     if (cleanPath === "/" || cleanPath === "") {
       return activeSection === itemId;
     }
-    return cleanPath === itemPath;
+    return cleanPath === itemPath || (itemPath !== "/" && cleanPath.startsWith(`${itemPath}/`));
   };
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string, path: string) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string, _path: string) => {
     const cleanPath = location.pathname.replace(/\/+$/, "") || "/";
     if (cleanPath === "/" || cleanPath === "") {
       e.preventDefault();
@@ -72,44 +80,28 @@ export function Header() {
       }
       const el = document.getElementById(id);
       if (el) {
-        const yOffset = -70;
-        const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        const y = el.getBoundingClientRect().top + window.scrollY - 70;
         window.scrollTo({ top: y, behavior: "smooth" });
         setActiveSection(id);
       }
     } else {
-      // If clicking current page, scroll to top
-      if (cleanPath === path) {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
-      // If navigating to another dedicated page route
-      if (path !== "/" && path !== "/about") {
-        e.preventDefault();
-        navigate(path);
-        return;
-      }
       e.preventDefault();
       navigate("/", { state: { scrollTo: id === "hero" ? "top" : id } });
     }
   };
 
   return (
-    <motion.header
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 bg-background border-b transition-colors duration-150",
         isScrolled
-          ? "bg-background/75 backdrop-blur-xl shadow-sm border-b border-border/30"
-          : "bg-transparent"
+          ? "border-foreground/15 dark:border-primary/30"
+          : "border-transparent"
       )}
     >
       <div className="container max-w-7xl mx-auto px-4 sm:px-6">
         <nav
-          className="flex items-center justify-between py-2 md:py-2.5"
+          className="flex items-center justify-between py-2.5 md:py-3"
           aria-label="Primary navigation"
         >
           {/* Brand Logo & Name */}
@@ -121,8 +113,8 @@ export function Header() {
             FIRMAN
           </a>
 
-          {/* Desktop Nav Links with Gliding Active Indicator */}
-          <div className="hidden lg:flex items-center gap-1 bg-muted/30 p-1 rounded-full border border-border/30">
+          {/* Desktop Nav Links with Tactile TwinDesk Pill */}
+          <div className="hidden lg:flex items-center gap-1 bg-card p-1.5 rounded-full border-2 border-foreground/80 dark:border-primary/50 shadow-[3px_3px_0px_hsl(var(--foreground)/0.8)] dark:shadow-[3px_3px_0px_hsl(var(--primary)/0.35)]">
             {navItems.map((item) => {
               const active = isActive(item.id, item.path);
               return (
@@ -131,17 +123,12 @@ export function Header() {
                   href={item.path}
                   onClick={(e) => handleNavClick(e, item.id, item.path)}
                   className={cn(
-                    "relative px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors duration-200 z-10 rounded-full",
-                    active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                    "relative px-3.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider transition-colors duration-150 rounded-full border",
+                    active
+                      ? "bg-[#ffde59] dark:bg-primary text-[#2a2620] dark:text-primary-foreground border-foreground/80 dark:border-primary shadow-[2px_2px_0px_hsl(var(--foreground)/0.8)] dark:shadow-[2px_2px_0px_hsl(var(--primary)/0.4)]"
+                      : "text-muted-foreground hover:text-foreground border-transparent"
                   )}
                 >
-                  {active && (
-                    <motion.div
-                      layoutId="activeNavPill"
-                      transition={{ type: "spring", stiffness: 150, damping: 19 }}
-                      className="absolute inset-0 bg-primary rounded-full -z-10 shadow-[0_0_12px_rgba(33,150,243,0.4)]"
-                    />
-                  )}
                   {item.label}
                 </a>
               );
@@ -150,63 +137,78 @@ export function Header() {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-2">
-            <Button
-              asChild
-              size="sm"
-              variant="outline"
-              className="hidden sm:inline-flex rounded-full text-xs font-bold h-8 px-4 border-primary/30 hover:border-primary hover:bg-primary/10 transition-all"
+            <a
+              href={cvFile}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-2 twin-pill bg-[#fff3a8] text-[#2a2620] dark:bg-slate-800 dark:text-slate-100 hover:bg-[#ffde59] dark:hover:bg-primary dark:hover:text-primary-foreground font-mono text-xs sm:text-sm font-bold h-9 px-4"
             >
-              <a href={cvFile} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5">
-                <FileText className="w-3.5 h-3.5 text-primary" />
-                <span>Resume</span>
-              </a>
-            </Button>
+              <FileText className="w-4 h-4" />
+              <span>Resume</span>
+            </a>
 
             <ThemeToggle />
 
             {/* Mobile Nav Toggle */}
             <Sheet>
               <SheetTrigger asChild className="lg:hidden">
-                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full">
+                <Button variant="ghost" size="icon" className="h-9 w-9 twin-pill bg-card">
                   <Menu className="w-4 h-4" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] flex flex-col gap-6 pt-12 bg-background/95 backdrop-blur-xl border-border/40">
-                <div className="flex items-center gap-3 pb-4">
-                  <img src={logoPortfolio} alt="Logo" className="h-8 w-auto" />
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-foreground">Firman Pambudiansyah</p>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Navigation</p>
+              <SheetContent side="right" className="w-[300px] sm:w-[320px] h-[100dvh] flex flex-col gap-6 pt-12 !bg-[hsl(var(--background))] bg-graph-paper border-l-2 border-foreground/80 dark:border-primary/50 shadow-[-6px_0px_0px_hsl(var(--foreground)/0.18)]">
+                <div className="flex items-center gap-3 pb-4 border-b border-foreground/15">
+                  <div className="twin-pill w-10 h-10 p-0.5 bg-card overflow-hidden shrink-0 -rotate-2">
+                    <img
+                      src={profilePhoto}
+                      alt="Firman Pambudiansyah"
+                      className="w-full h-full object-cover object-top rounded-[7px]"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <SheetTitle className="text-xs font-black uppercase tracking-wider text-foreground truncate">
+                      Firman Pambudiansyah
+                    </SheetTitle>
+                    <SheetDescription className="text-[10px] font-mono font-bold text-primary uppercase tracking-widest">
+                      Menu Navigation
+                    </SheetDescription>
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-3">
-                  {navItems.map((item) => (
-                    <SheetClose asChild key={item.path}>
-                      <a
-                        href={item.path}
-                        onClick={(e) => handleNavClick(e, item.id, item.path)}
-                        className={cn(
-                          "text-sm font-bold uppercase tracking-wider py-2 px-3 rounded-xl transition-all",
-                          isActive(item.id, item.path)
-                            ? "bg-primary/15 text-primary font-black border-l-4 border-primary"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
-                        )}
-                      >
-                        {item.label}
-                      </a>
-                    </SheetClose>
-                  ))}
-                </div>
+                <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+                  {navItems.map((item) => {
+                    const active = isActive(item.id, item.path);
+                    return (
+                      <SheetClose asChild key={item.path}>
+                        <a
+                          href={item.path}
+                          onClick={(e) => handleNavClick(e, item.id, item.path)}
+                          className={cn(
+                            "text-xs font-mono font-bold uppercase tracking-wider py-2.5 px-3.5 rounded-xl transition-colors duration-150 flex items-center justify-between border",
+                            active
+                              ? "bg-[#ffde59] dark:bg-primary text-[#2a2620] dark:text-primary-foreground border-foreground/80 dark:border-primary shadow-[2px_3px_0px_hsl(var(--foreground)/0.8)] dark:shadow-[2px_3px_0px_hsl(var(--primary)/0.4)]"
+                              : "bg-card/80 text-muted-foreground hover:text-foreground hover:bg-card border-foreground/15"
+                          )}
+                        >
+                          <span>{item.label}</span>
+                          {active && <span className="text-[10px] font-mono">●</span>}
+                        </a>
+                      </SheetClose>
+                    );
+                  })}
+                </nav>
 
-                <div className="mt-auto pt-6 space-y-3">
+                <div className="mt-auto pt-6 border-t border-foreground/15">
                   <SheetClose asChild>
-                    <Button asChild className="w-full rounded-xl bg-primary text-primary-foreground font-bold text-xs h-10">
-                      <a href={cvFile} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
-                        <FileText className="w-4 h-4" />
-                        <span>View Resume</span>
-                      </a>
-                    </Button>
+                    <a
+                      href={cvFile}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="twin-pill w-full bg-[#fff3a8] text-[#2a2620] dark:bg-primary dark:text-primary-foreground hover:bg-[#ffde59] font-mono text-xs font-bold h-11 flex items-center justify-center gap-2"
+                    >
+                      <FileText className="w-4 h-4" />
+                      <span>View Resume</span>
+                    </a>
                   </SheetClose>
                 </div>
               </SheetContent>
@@ -214,6 +216,6 @@ export function Header() {
           </div>
         </nav>
       </div>
-    </motion.header>
+    </header>
   );
 }

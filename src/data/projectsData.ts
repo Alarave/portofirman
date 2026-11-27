@@ -1,11 +1,11 @@
-import bookImage from "@/assets/projects/book-recommendation.jpg";
-import BBCA from "@/assets/projects/bbca_prediction_comparison.jpg";
-import aiRecruiterImage from "@/assets/projects/ai-assisten.png";
-import posyanduImage from "@/assets/projects/posyandu.png";
-import acaImage from "@/assets/projects/aca-advisor.png";
-import vehicleCO2Image from "@/assets/projects/vehicle_co2_parity_plot.png";
-import desiwemImage from "@/assets/projects/desiwem-mading.png";
-import desiwemAdminImage from "@/assets/projects/desiwem-admin.png";
+import bookImage from "@/assets/projects/book-recommendation.webp";
+import BBCA from "@/assets/projects/bbca_prediction_comparison.webp";
+import aiRecruiterImage from "@/assets/projects/ai-assisten.webp";
+import posyanduImage from "@/assets/projects/posyandu.webp";
+import acaImage from "@/assets/projects/aca-advisor.webp";
+import vehicleCO2Image from "@/assets/projects/vehicle_co2_parity_plot.webp";
+import desiwemImage from "@/assets/projects/desiwem-mading.webp";
+import desiwemAdminImage from "@/assets/projects/desiwem-admin.webp";
 
 export interface ProjectMetric {
   label: string;

@@ -1,48 +1,31 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 
+/**
+ * Optimized SilkGradientBg (Ponytail Zero-Bloat Edition)
+ * Replaces heavy 60fps requestAnimationFrame SVG feTurbulence re-rasterization
+ * with GPU-accelerated CSS ambient gradient that runs on the compositor thread.
+ */
 export function SilkGradientBg() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let animationFrameId: number;
-    const startTime = performance.now();
-
-    const animate = (currentTime: number) => {
-      const t = (currentTime - startTime) / 1000;
-      const ph = t * 0.50;
-      const amt = 0.34;
-      const dir = 1;
-      const spin = ph * dir;
-      // Sway angle modulation centered around 180deg (Top: Light -> Bottom: Dark)
-      const currentAngle = 180 + Math.sin(spin * 0.6) * 24 * amt;
-
-      if (containerRef.current) {
-        containerRef.current.style.backgroundImage = `
-          url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.12'/></svg>"),
-          linear-gradient(${currentAngle}deg, #57D2F4 0%, #1B6AA7 40%, #031C26 75%, transparent 100%)
-        `;
-      }
-
-      animationFrameId = requestAnimationFrame(animate);
-    };
-
-    animationFrameId = requestAnimationFrame(animate);
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
   return (
     <div
-      ref={containerRef}
-      className="absolute inset-0 -z-10 pointer-events-none transition-opacity duration-700 opacity-30 dark:opacity-45"
+      aria-hidden="true"
+      className="absolute inset-0 -z-10 pointer-events-none overflow-hidden opacity-30 dark:opacity-45"
       style={{
-        backgroundSize: "120px 120px, auto",
-        backgroundBlendMode: "overlay, normal",
-        WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 100%)",
-        maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 20%, rgba(0,0,0,0) 100%)",
+        WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%)",
+        maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%)",
       }}
-    />
+    >
+      <div
+        className="w-full h-full animate-float transition-opacity duration-700"
+        style={{
+          background: `
+            radial-gradient(circle at 20% 30%, rgba(87, 210, 244, 0.45) 0%, transparent 60%),
+            radial-gradient(circle at 80% 40%, rgba(27, 106, 167, 0.4) 0%, transparent 60%),
+            radial-gradient(circle at 50% 80%, rgba(3, 28, 38, 0.5) 0%, transparent 70%)
+          `,
+          transform: "translateZ(0)",
+        }}
+      />
+    </div>
   );
 }

@@ -18,9 +18,9 @@ export const Typewriter: React.FC<TypewriterProps> = ({
   cursorClassName = "",
 }) => {
   const containerRef = useRef<HTMLSpanElement>(null);
-  const [hasIntersected, setHasIntersected] = useState(false);
+  const [hasIntersected, setHasIntersected] = useState(true);
   const [index, setIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState(0);
+  const [subIndex, setSubIndex] = useState(() => words[0]?.length ?? 0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 

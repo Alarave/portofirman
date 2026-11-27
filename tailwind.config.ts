@@ -65,6 +65,10 @@ export default {
           dark: "#0D47A1",
         },
       },
+      fontFamily: {
+        hand: ["Caveat", "cursive"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",

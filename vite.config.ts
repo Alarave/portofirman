@@ -24,7 +24,6 @@ export default defineConfig(({ mode }) => ({
           "vendor-framework": ["react", "react-dom", "react-router-dom"],
           "vendor-motion": ["framer-motion"],
           "vendor-icons": ["lucide-react"],
-          "vendor-charts": ["recharts"],
         },
       },
     },

@@ -5,10 +5,6 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   :root {
     /* Color Hunt Palette: #E3F2FD, #90CAF9, #2196F3, #0D47A1 */
     --background: 205 60% 98%;
@@ -67,17 +63,12 @@
     @apply border-border;
   }
   html {
-    @apply scroll-smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-    max-width: 100vw;
   }
   body {
     @apply bg-background text-foreground font-['Inter',sans-serif] selection:bg-primary/30 selection:text-primary;
     font-feature-settings: "rlig" 1, "calt" 1, "tnum" 1;
-    overflow-x: hidden;
-    max-width: 100vw;
   }
 }
 
@@ -279,4 +270,150 @@ html.lenis, html.lenis body {
 
 .lenis.lenis-smooth iframe {
   pointer-events: none;
+}
+
+/* TwinDesk-inspired Graph Paper & Tactile Blueprint Ornaments */
+.bg-graph-paper {
+  background-color: hsl(var(--background));
+  background-image:
+    linear-gradient(to right, hsl(var(--primary) / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--primary) / 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .bg-graph-paper {
+  background-color: hsl(var(--background));
+  background-image:
+    linear-gradient(to right, hsl(var(--primary) / 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--primary) / 0.11) 1px, transparent 1px);
+}
+
+.twin-panel {
+  border-radius: 18px 8px 20px 10px / 10px 20px 8px 18px;
+  border: 2px solid hsl(var(--foreground) / 0.82);
+  box-shadow: 4px 5px 0px hsl(var(--foreground) / 0.82);
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.twin-panel:hover {
+  transform: translate(-2px, -3px) rotate(0deg) !important;
+}
+
+.dark .twin-panel {
+  border-color: hsl(var(--primary) / 0.55);
+  box-shadow: 4px 5px 0px hsl(var(--primary) / 0.35);
+}
+
+.dark .twin-panel:hover {
+  border-color: hsl(var(--primary) / 0.9);
+}
+
+.twin-pill {
+  border: 1.5px solid hsl(var(--foreground) / 0.82);
+  border-radius: 12px 5px 14px 6px / 6px 14px 5px 12px;
+  box-shadow: 2px 3px 0px hsl(var(--foreground) / 0.82);
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease;
+}
+
+.twin-pill:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 3px 4px 0px hsl(var(--foreground) / 0.9);
+}
+
+.twin-pill:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px hsl(var(--foreground) / 0.85);
+}
+
+.dark .twin-pill {
+  border-color: hsl(var(--primary) / 0.6);
+  box-shadow: 2px 3px 0px hsl(var(--primary) / 0.35);
+}
+
+.twin-mark-blue {
+  background: linear-gradient(104deg, transparent 2%, rgba(140, 190, 255, 0.52) 4%, rgba(140, 190, 255, 0.52) 96%, transparent 98%);
+  padding: 1px 3px;
+  border-radius: 4px;
+}
+
+.twin-mark-yellow {
+  background: linear-gradient(104deg, transparent 2%, rgba(255, 222, 89, 0.62) 4%, rgba(255, 222, 89, 0.62) 96%, transparent 98%);
+  padding: 1px 3px;
+  border-radius: 4px;
+}
+
+.twin-mark-green {
+  background: linear-gradient(104deg, transparent 2%, rgba(140, 226, 150, 0.56) 4%, rgba(140, 226, 150, 0.56) 96%, transparent 98%);
+  padding: 1px 3px;
+  border-radius: 4px;
+}
+
+.dark .twin-mark-blue {
+  background: linear-gradient(104deg, transparent 2%, rgba(140, 190, 255, 0.22) 4%, rgba(140, 190, 255, 0.22) 96%, transparent 98%);
+}
+
+.dark .twin-mark-yellow {
+  background: linear-gradient(104deg, transparent 2%, rgba(255, 222, 89, 0.22) 4%, rgba(255, 222, 89, 0.22) 96%, transparent 98%);
+}
+
+.dark .twin-mark-green {
+  background: linear-gradient(104deg, transparent 2%, rgba(140, 226, 150, 0.22) 4%, rgba(140, 226, 150, 0.22) 96%, transparent 98%);
+}
+
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twin-panel,
+  .twin-pill,
+  .cat-tail-anim,
+  .cat-blink-anim,
+  .cat-ear-anim,
+  .cat-breathe-anim {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Live Footer Sitting Cat Animations */
+@keyframes cat-tail {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@keyframes cat-blink {
+  0%, 88%, 100% { transform: scaleY(1); }
+  92%, 95% { transform: scaleY(0.12); }
+}
+
+@keyframes cat-ear {
+  0%, 74%, 88%, 100% { transform: rotate(0deg); }
+  79% { transform: rotate(-8deg); }
+  83% { transform: rotate(2deg); }
+}
+
+@keyframes cat-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.028); }
+}
+
+.cat-tail-anim {
+  animation: cat-tail 3.2s ease-in-out infinite;
+}
+
+.cat-blink-anim {
+  animation: cat-blink 4.6s ease-in-out infinite;
+}
+
+.cat-ear-anim {
+  animation: cat-ear 5.4s ease-in-out infinite;
+}
+
+.cat-breathe-anim {
+  animation: cat-breathe 3.1s ease-in-out infinite;
 }

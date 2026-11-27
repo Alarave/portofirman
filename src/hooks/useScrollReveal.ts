@@ -35,7 +35,7 @@ export function useScrollReveal() {
         });
       },
       {
-        threshold: 0.08,
+        threshold: 0.01,
       }
     );
 
